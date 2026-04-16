@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ca-primary: #1e3a8a;
+  --color-ca-secondary: #b45309;
+  --color-ca-bg: #f8fafc;
+  --color-ca-text: #0f172a;
+  
+  --font-sans: "Inter", sans-serif;
+
+  --animate-fade-in: fadeIn 0.5s ease-out;
+  --animate-slide-up: slideUp 0.4s ease-out;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes slideUp {
+    0% { transform: translateY(10px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+}
+
+:root {
+  --primary: #1e3a8a;
+  --secondary: #b45309;
+  --bg: #f8fafc;
+}
+
+body {
+  background-color: var(--bg);
+  color: #0f172a;
+  font-family: 'Inter', sans-serif;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-ca-primary text-white px-4 py-2 rounded-lg hover:bg-blue-900 transition-all active:scale-95 shadow-md flex items-center justify-center gap-2;
+  }
+  
+  .btn-secondary {
+    @apply bg-ca-secondary text-white px-4 py-2 rounded-lg hover:bg-amber-800 transition-all active:scale-95 shadow-md flex items-center justify-center gap-2;
+  }
+
+  .card {
+    @apply bg-white p-6 rounded-xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-ca-primary transition-all;
+  }
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+}
+
+/* Custom keyframes if needed for direct CSS usage */
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes slideUp {
+  0% { transform: translateY(10px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.4s ease-out;
+}
